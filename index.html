@@ -93,7 +93,7 @@
 <body>
 <header>
   <h1>Needs-review matches — 2026</h1>
-  <div class="sub">Lyrics are on the card (scroll if long). Wiki link still there. Mark <b>Yes</b>, <b>No</b>, or type the real song and <b>Correct</b>.</div>
+  <div class="sub">Works on phone. Mark <b>Yes</b>, <b>No</b>, or <b>Correct</b>. Saves on this device — use <b>Pull cloud</b> / <b>Export</b> to keep desktop + phone + year-end inventory aligned.</div>
   <div class="controls filt">
     <label>Book</label>
     <select id="book">
@@ -128,6 +128,8 @@
       <option value="correct">Corrected only</option>
     </select>
     <button class="primary" id="exportBtn">Export verdicts JSON</button>
+    <button id="pullCloudBtn">Pull cloud</button>
+    <button id="copySyncBtn">Copy for inventory</button>
     <button id="importBtn">Import…</button>
     <input type="file" id="importFile" accept="application/json,.json" hidden/>
     <span class="progress" id="progress"></span>
@@ -160,7 +162,73 @@ try {
 let filtered = [];
 let idx = 0;
 
-function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(verdicts)); updateProgress(); }
+const CLOUD_URL = 'https://gist.githubusercontent.com/nileshstailor/62448647e851b0e1ddbd9f1c17ae7eb3/raw/review_verdicts_live.json';
+const CLOUD_META_KEY = 'bhajan_review_cloud_pulled_at';
+
+function save() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(verdicts));
+  updateProgress();
+}
+
+function mergeIncoming(incoming) {
+  let added = 0, updated = 0;
+  const src = incoming && (incoming.verdicts || incoming);
+  if (!src || typeof src !== 'object') return { added, updated };
+  for (const [id, v] of Object.entries(src)) {
+    const next = (typeof v === 'string') ? { verdict: v } : (v && typeof v === 'object' ? Object.assign({}, v) : null);
+    if (!next || !next.verdict) continue;
+    const prev = verdicts[id];
+    if (!prev) { verdicts[id] = next; added++; continue; }
+    const prevTs = Date.parse(prev.updated_at || '') || 0;
+    const nextTs = Date.parse(next.updated_at || '') || 0;
+    if (nextTs >= prevTs && JSON.stringify(prev) !== JSON.stringify(next)) {
+      verdicts[id] = next; updated++;
+    }
+  }
+  save();
+  try { localStorage.setItem(CLOUD_META_KEY, new Date().toISOString()); } catch (e) {}
+  return { added, updated };
+}
+
+async function pullCloud(silent) {
+  try {
+    const res = await fetch(CLOUD_URL + '?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    const r = mergeIncoming(data);
+    if (!silent) toast('Cloud: +' + r.added + ' new, ' + r.updated + ' updated');
+    filters();
+    return r;
+  } catch (e) {
+    if (!silent) toast('Cloud pull failed — use Export/Import');
+    return null;
+  }
+}
+
+function exportPayload() {
+  const meta = Object.fromEntries(QUEUE.items.map(it => [it.id, {song_id: it.song_id, video_id: it.video_id, url: it.url, t0: it.t0, via: it.via, channel: it.channel, date: it.date}]));
+  const out = {
+    exported_at: new Date().toISOString(),
+    period: '2026',
+    verdicts: verdicts,
+    summary: {
+      yes: Object.values(verdicts).filter(v => v && v.verdict==='yes').length,
+      no: Object.values(verdicts).filter(v => v && v.verdict==='no').length,
+      skip: Object.values(verdicts).filter(v => v && v.verdict==='skip').length,
+      correct: Object.values(verdicts).filter(v => v && v.verdict==='correct').length,
+    },
+    note: 'Send/export this so it can be merged into year-end inventory + cloud gist.'
+  };
+  out.reviewed = Object.entries(verdicts).map(([id, v]) => ({
+    id,
+    verdict: v.verdict,
+    ai_song_id: v.ai_song_id || (meta[id] && meta[id].song_id),
+    correct_song_id: v.correct_song_id || null,
+    ...(meta[id] || {})
+  }));
+  return out;
+}
+
 function toast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg; t.style.display = 'block';
@@ -256,6 +324,7 @@ function mark(verdict, correctSongId) {
   } else {
     toast(verdict.toUpperCase() + ' — ' + it.song_id);
   }
+  entry.updated_at = new Date().toISOString();
   verdicts[it.id] = entry;
   save();
   advanceAfterMark();
@@ -384,42 +453,32 @@ document.getElementById('via').onchange = () => { idx = 0; filters(); };
 document.getElementById('time').onchange = () => { idx = 0; filters(); };
 document.getElementById('doneFilter').onchange = () => { idx = 0; filters(); };
 document.getElementById('exportBtn').onclick = () => {
-  const meta = Object.fromEntries(QUEUE.items.map(it => [it.id, {song_id: it.song_id, video_id: it.video_id, url: it.url, t0: it.t0, via: it.via, channel: it.channel, date: it.date}]));
-  const out = {
-    exported_at: new Date().toISOString(),
-    period: '2026',
-    verdicts: verdicts,
-    summary: {
-      yes: Object.values(verdicts).filter(v => v && v.verdict==='yes').length,
-      no: Object.values(verdicts).filter(v => v && v.verdict==='no').length,
-      skip: Object.values(verdicts).filter(v => v && v.verdict==='skip').length,
-      correct: Object.values(verdicts).filter(v => v && v.verdict==='correct').length,
-    },
-  };
-  out.reviewed = Object.entries(verdicts).map(([id, v]) => ({
-    id,
-    verdict: v.verdict,
-    ai_song_id: v.ai_song_id || (meta[id] && meta[id].song_id),
-    correct_song_id: v.correct_song_id || null,
-    ...(meta[id] || {}),
-  }));
-  const blob = new Blob([JSON.stringify(out, null, 2)], {type: 'application/json'});
+  const out = exportPayload();
+  const blob = new Blob([JSON.stringify(out, null, 2)], {type:'application/json'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'review_verdicts_2026.json';
+  a.download = 'bhajan_review_verdicts_2026_' + new Date().toISOString().slice(0,10) + '.json';
   a.click();
-  toast('Downloaded review_verdicts_2026.json');
+  URL.revokeObjectURL(a.href);
+  toast('Exported ' + Object.keys(verdicts).length + ' verdicts');
+};
+document.getElementById('pullCloudBtn').onclick = () => pullCloud(false);
+document.getElementById('copySyncBtn').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(JSON.stringify(exportPayload(), null, 2));
+    toast('Copied — send to update shared inventory');
+  } catch (e) {
+    document.getElementById('exportBtn').click();
+  }
 };
 document.getElementById('importBtn').onclick = () => document.getElementById('importFile').click();
 document.getElementById('importFile').onchange = async (ev) => {
   const f = ev.target.files[0]; if (!f) return;
   const data = JSON.parse(await f.text());
-  const incoming = data.verdicts || data;
-  for (const [id, v] of Object.entries(incoming)) {
-    if (typeof v === 'string') verdicts[id] = { verdict: v };
-    else verdicts[id] = v;
-  }
-  save(); filters(); toast('Imported');
+  const r = mergeIncoming(data);
+  filters();
+  toast('Imported +' + r.added + ' new, ' + r.updated + ' updated');
+  ev.target.value = '';
 };
 window.addEventListener('keydown', (e) => {
   if (e.target.matches('input,select,textarea')) return;
@@ -432,6 +491,7 @@ window.addEventListener('keydown', (e) => {
   else if (e.key === 'ArrowLeft') prev();
 });
 filters();
+pullCloud(true);
 </script>
 </body>
 </html>
