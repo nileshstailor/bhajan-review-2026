@@ -11,11 +11,10 @@ You need an administrator account, because the list has to load from site JavaSc
 
 ## Install
 
-1. Upload `data.json` on the wiki, or keep it on the published copy of this folder.
+1. Save `data.json` as the wiki page `2026 song performances data`. The page text is the JSON only.
 2. Edit `MediaWiki:Common.js` and `MediaWiki:Mobile.js`.
 3. Append the contents of `BhajanPerformances.js`.
-4. If the data file is not at the default URL in that script, set `window.BS2026_DATA` to the file URL before the script runs.
-5. Create the wiki page `2026 song performances` with this text:
+4. Create the wiki page `2026 song performances` with this text:
 
 ```
 <div id="bs-2026-performances">Loading the 2026 song list…</div>

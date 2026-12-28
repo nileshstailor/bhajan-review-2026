@@ -3,6 +3,7 @@
   "use strict";
 
   var DATA_URL = window.BS2026_DATA || "https://nileshstailor.github.io/bhajan-review-2026/performances/data.json";
+  var DATA_PAGE = "2026 song performances data";
   var LOGIN = "/index.php?title=Special:UserLogin&returnto=2026_song_performances";
 
   function ready(fn) {
@@ -141,8 +142,23 @@
       root.innerHTML = 'Log in to see the 2026 song list. <a href="' + LOGIN + '">Log in</a>';
       return;
     }
-    fetch(DATA_URL, { credentials: "omit" })
-      .then(function (res) { return res.json(); })
+    var dataRequest;
+    if (location.hostname.indexOf("bhajansangrah.com") !== -1) {
+      var api = "/api.php?action=query&prop=revisions&rvprop=content&rvslots=main&format=json&formatversion=2&titles=" +
+        encodeURIComponent(DATA_PAGE);
+      dataRequest = fetch(api, { credentials: "same-origin" })
+        .then(function (res) { return res.json(); })
+        .then(function (payload) {
+          var page = payload.query && payload.query.pages && payload.query.pages[0];
+          var text = page && page.revisions && page.revisions[0] && page.revisions[0].slots.main.content;
+          if (!text) throw new Error("missing data");
+          text = text.replace(/^\s*<nowiki>/i, "").replace(/<\/nowiki>\s*$/i, "");
+          return JSON.parse(text);
+        });
+    } else {
+      dataRequest = fetch(DATA_URL, { credentials: "omit" }).then(function (res) { return res.json(); });
+    }
+    dataRequest
       .then(function (data) { render(root, data); })
       .catch(function () {
         root.textContent = "The 2026 song list could not be loaded.";
