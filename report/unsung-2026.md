@@ -1,0 +1,219 @@
+# Bhajan Sangrah songs not identified in 2026 captions
+
+These 215 songs had no matching number or distinctive opening line in the 2026 service captions checked. A song on this list may still have been sung.
+
+- 8. Stutyarpan — સ્તુત્યર્પણ
+- 52. Ishvar dwaaraa bhaktono jay — ઈશ્વર દ્ધારા ભકતોનો જય
+- 59. Naataalnu jaystotra — નાતાલનું જયસ્તોત્ર
+- 104. Khristnaa Dukh — ખ્રિસ્તનાં દુ:ખ
+- 107. Khristano Vadhastambh: Jeevanano Aadhaar — ખ્રિસ્તનો વધસ્તંભ: જીવનનો આધાર
+- 108. Juo, Devanu Halavaan — જુઓ, દેવનું હલવાન
+- 113. Vadhastambh Paase Shok — વધસ્તંભ પાસે શોક
+- 115. Khristnu Dukh — ખ્રિસ્તનું દુ:ખ
+- 117. Vadhastambhnaa Dhyaanamaa ! — વધસ્તંભના ધ્યાનમાં !
+- 118. Jyaare Thambhe Dyaan Dharu — જ્યારે થંભે ધ્યાન ધરું
+- 125. Prabhu Kharekhar Uuthayo Che — પ્રભુ ખરેખર ઊઠયો છે
+- 126. Prabhu Isunu Punarutthaan — પ્રભુ ઈસુનું પુનરુત્થાન
+- 134. Prabhu Ishu nu Punar uththaan — પ્રભુ ઈસુનું પુનરુત્થાન
+- 135. Swargagaman — સ્વર્ગગમન
+- 138. Swargi Aashaa — સ્વર્ગી આશા
+- 141. Khristnu Bijee Varnu Aavvu — ખ્રિસ્તનું બીજી વારનું આવવું
+- 142. Dash Kumaarikaaonu Dashtaant — દશ કુમારિકાઓનું દષ્ટાંત
+- 147. Khristnu Punaraagaman — ખ્રિસ્તનું પુનરાગમન
+- 150. Khristnu Naam — ખ્રિસ્તનું નામ
+- 152. Sanaatan Avikaari Traata — સનાતન અવિકારી ત્રાતા
+- 154. Jay Khrist, Jay Khrist — જય ખ્રિસ્ત, જય ખ્રિસ્ત
+- 158. Jay Prabhu Isu Swami — જ્ય પ્રભુ ઈસુ સ્વામી
+- 161. Dhanya Khrist ! Dhanya Khrist ! — ધન્ય ખ્રિસ્ત ! ધન્ય ખ્રિસ્ત !
+- 162. Jay Isune Jay — જય ઈસુને જય
+- 163. Khrist Aapanu Sarvswa — ખ્રિસ્ત આપનું સર્વસ્વ
+- 164. Jagat Par Ishwarni Priti — જગત પર ઈશ્વરની પ્રીતિ
+- 173. 173 — 173
+- 174. Isu Sarv Shubhano Akhut Bhandaar — ઈસુ સર્વ શુભનો અખૂટ ભંડાર
+- 176. Alokik Naam : Isu — અલૌકિક નામ : ઈસુ
+- 180. Khristmaa Rahevaathi Laabh — ખ્રિસ્તમાં રહેવાથી લાભ
+- 182. Isu Sarvotkrusht Mitra — ઇસુ સર્વોત્કૃષ્ટ મિત્ર
+- 183. Isu Masih Traataa — ઈસુ મસીહ ત્રાતા
+- 185. Prabhu Isunaa Vakhaan — પ્રભુ ઈસુનાં વખાણ
+- 187. Isunan sarvaang kevaan chhe? — ઈસુનાં સર્વાંગ કેવાં છે?
+- 203. Taaranaar — તારનાર
+- 204. Dayaasaagar Prabhu Isu — દયાસાગર પ્રભુ ઈસુ
+- 209. Pavitraatma vishe — પવિત્રાત્મા વિષે
+- 212. Pavitraatmaane Vinanti — પવિત્રાત્માને વિનંતી
+- 215. Pavitraatma, Prerana Kar ! — પવિત્રાત્મા, પ્રેરણા કર !
+- 220. Pavitra Shaastra — પવિત્ર શાસ્ત્ર
+- 224. Shaastrathi Gyaan — શાસ્ત્રથી જ્ઞાન
+- 229. Shaastraroopi Deepika — શાસ્ત્રરૂપી દીપિકા
+- 236. Notarun — નોતરું
+- 240. Uddhaarana Samaachaar — ઉદ્ધારના સમાચાર
+- 242. Kon Kare Mane Paar — કોણ કરે મને પાર
+- 243. Prabhu Isunun Tedun — પ્રભુ ઈસુનું તેડું
+- 247. Jeni Ichchha Te Aave — જેની ઈચ્છા તે આવે
+- 248. Mahaan Vaid — મહાન વૈદ
+- 249. Aavo, Harek Paapathi Peedit — આવો, હરેક પાપથી પીડિત
+- 251. Shun Udaasi — શું ઉદાસી
+- 252. Shramit Chhe Khare ? — શ્રમિત છે ખરે ?
+- 257. Isune Sharane — ઈસુને શરણે
+- 259. Prabhu Isune Aavakaar — પ્રભુ ઈસુને આવકાર
+- 265. Isu Paase Aav — ઈસુ પાસે આવ
+- 270. Isu Naazaari Paase Thaine Jaay Che — ઈસુ નાઝારી પાસે થઈને જાય છે
+- 273. Sampurn Taaran — સંપૂર્ણ તારણ
+- 274. Isu Paase Javu — ઈસુ પાસે જવું
+- 278. Maaraa Paap Mataad — મારાં પાપ મટાડ
+- 279. Prabhuni Dhiraj — પ્રભુની ધીરજ
+- 282. taarana maate praarthnaa — તારણ માટે પ્રાર્થના
+- 283. Milaap — મિલાપ
+- 290. Kevo Sthir Paayo — કેવો સ્થિર પાયો
+- 293. Sankatamaan Dheeraj — સંકટમાં ધીરજ
+- 294. Prabhu Par Bharoso — પ્રભુ પર ભરોસો
+- 295. Dev Aapano Aashram Tatha Saamarthy — દેવ આપણો આશ્રમ તથા સામર્થ્ય
+- 297. Prabhu Isuna Premathi Kon Judaan Paadashe? — પ્રભુ ઈસુના પ્રેમથી કોણ જુદાં પાડશે?
+- 298. Aasheervaad Maate Praarthana — આશીર્વાદ માટે પ્રાર્થના
+- 299. Isuna Thambh Sivaay Beejun Kani Na Jaanun — ઈસુના થંભ સિવાય બીજું કંઈ ન જાણું
+- 301. Maarg Tathi Satya Tatha Jeevan — માર્ગ તથી સત્ય તથા જીવન
+- 303. Navun Man Joeeye — નવું મન જોઈએ
+- 307. Khristanun Man — ખ્રિસ્તનું મન
+- 308. Maaphi Maate Praarthana — માફી માટે પ્રાર્થના
+- 309. Praarthana — પ્રાર્થના
+- 311. Mujane Na Taal, Namra Taaranaar — મુજને ન ટાળ, નમ્ર તારનાર
+- 315. Khristane Sheekhavo — ખ્રિસ્તને શીખવો
+- 316. Isunun Smaran — ઈસુનું સ્મરણ
+- 318. Satyani Vahaar Maate Vinanti — સત્યની વહાર માટે વિનંતી
+- 319. Jeevan Karataan Adhik Taaranaar — જીવન કરતાં અધિક તારનાર
+- 320. Maarun Darshan Tha — મારું દર્શન થા
+- 325. Anaatan Khadak — અનાતન ખડક
+- 326. Vishvaasani Vradhdri Maate Praarthana — વિશ્વાસની વૃધ્દ્રિ માટે પ્રાર્થના
+- 327. De Varadaan, Dayaalu — દે વરદાન, દયાળુ
+- 331. Prabhune Sarvasvaarpan — પ્રભુને સર્વસ્વાર્પણ
+- 339. Shun Khrist Ekalo Le Vadhastambh ! — શું ખ્રિસ્ત એકલો લે વધસ્તંભ !
+- 349. Prem — પ્રેમ
+- 353. Prabhu Isu Par Prem — પ્રભુ ઈસુ પર પ્રેમ
+- 364. Harsh Thaay Chhe — હર્ષ થાય છે
+- 366. Shaantini Abhilaasha — શાંતિની અભિલાષા
+- 368. Anand — આનંદ
+- 370. Je Dinathi Khrist Aavyo — જે દિનથી ખ્રિસ્ત આવ્યો
+- 372. Khristani Shaanti — ખ્રિસ્તની શાંતિ
+- 375. Aakaashamaan Thato Anand — આકાશમાં થતો આનંદ
+- 380. Pasandageni Pal — પસંદગીની પળ
+- 382. Kaam Karavaano Aagrah — કામ કરવાનો આગ્રહ
+- 384. Yuddhe, Khristi Yoddha — યુદ્ધે, ખ્રિસ્તી યોદ્ધા
+- 387. Pariksha Tatha Jay — પરીક્ષા તથા જય
+- 388. Durg Raakho — દુર્ગ રાખો
+- 391. Isunenu Aamantran — ઈસુનું આમંત્રણ
+- 393. Aukay Vishe — ઔકય વિષે
+- 401. Taarnaar, Mane Dor — તારનાર, મને દોર
+- 403. Prabhu Muj Paas Rahe — પ્રભુ મુજ પાસ રહે
+- 404. Vilamb Karvo nahi — વિલંબ કરવો નહિ
+- 405. Kshanbhangur Deh — ક્ષણભંગુર દેહ
+- 406. Alpaayushy — અલ્પાયુષ્ય
+- 407. Hoon Musaafar Ane Pardeshi Chu — હું મુસાફર અને પરદેશી છું
+- 408. Swadesh Aakaash — સ્વદેશ આકાશ
+- 409. Akhandaanand — અખંડાનંદ
+- 410. Aanandmay desh — આનંદમય દેશ
+- 411. Svargi Bhuvan — સ્વર્ગી ભુવન
+- 412. Svargavaasamaan Bhaktanun Sukh — સ્વર્ગવાસમાં ભક્તનું સુખ
+- 413. Svargi Anand — સ્વર્ગી આનંદ
+- 414. Sundar Desh — સુંદર દેશ
+- 415. Soneri Shaher — સોનેરી શહેર
+- 416. Nadi Paase Ekatha Thaeeye — નદી પાસે એકઠા થઈએ
+- 417. Svargani Aasha — સ્વર્ગની આશા
+- 419. Antono Vishraam — અંતોનો વિશ્રામ
+- 420. Isune Haath Salaamat — ઈસુને હાથ સલામત
+- 422. Dushtane Dhaak Ane Shuddhane Shaanti — દુષ્ટને ધાક અને શુદ્ધને શાંતિ
+- 424. Sukhi Ghar — સુખી ઘર
+- 425. Dev, Aashish De Dharane — દેવ, આશિષ દે ધરને
+- 432. Lagnanun Geet — લગ્નનું ગીત
+- 433. Lagnavidhi Prasang Maate — લગ્નવિધિ પ્રસંગ માટે
+- 434. Lagnaprasange Gaavaanun — લગ્નપ્રસંગે ગાવાનું
+- 436. Lagnanu Geet — લગ્નનું ગીત
+- 438. Lagnaprasange Prabhune Vinavani — લગ્નપ્રસંગે પ્રભુને વિનવણી
+- 439. Lagn Pachhi Mandiramaan Gaavaanun — લગ્ન પછી મંદિરમાં ગાવાનું
+- 440. Baaptisma — બાપ્તિસ્મા
+- 441. Baaptisma — બાપ્તિસ્મા
+- 443. Baalakanun Arpan — બાળકનું અર્પણ
+- 444. Prabhubhojan — પ્રભુભોજન
+- 447. "Maari Yaadageeri Maan Aa Karo" — "મારી યાદગીરી માં આ કરો"
+- 450. Paalakani deeksha — પાળકની દીક્ષા
+- 451. Deeksha — દીક્ષા
+- 452. Deeksha — દીક્ષા
+- 453. Shilaaropanavidhi — શિલારોપણવિધિ
+- 454. Devalani Pratishtha Karati Vakhate Gaavaanun Geet — દેવળની પ્રતિષ્ઠા કરતી વખતે ગાવાનું ગીત
+- 455. Mandiranun Arpan — મંદિરનું અર્પણ
+- 456. Mandirani Pratishtha — મંદિરની પ્રતિષ્ઠા
+- 457. Bhaktigharanun Arpan (Praarthana) — ભક્તિઘરનું અર્પણ (પ્રાર્થના)
+- 458. Mandirani Pratishtha — મંદિરની પ્રતિષ્ઠા
+- 460. Ishvar Tamaari Saathe Rahejo — ઈશ્વર તમારી સાથે રહેજો
+- 461. Dilaaso — દિલાસો
+- 468. Suvaarta — સુવાર્તા
+- 469. Antar Aatmaano Deepak Pragataavo — અંતર આત્માનો દીપક પ્રગટાવો
+- 470. Pastaavo Ane Maaphi — પસ્તાવો અને માફી
+- 472. Yuvaaanone — યુવાાનોને
+- 473. Praarthana — પ્રાર્થના
+- 475. Navayuvaanani Kasoti — નવયુવાનની કસોટી
+- 476. Ishvar Dayaalu Chhe ? — ઈશ્વર દયાળુ છે ?
+- 480. Raatani Velaae Praarthana — રાતની વેળાએ પ્રાર્થના
+- 481. Baalakono Paalak — બાળકોનો પાળક
+- 483. Neetibodh — નીતિબોધ
+- 484. Naanun Pan Paap Te Paap — નાનું પણ પાપ તે પાપ
+- 485. Kevi Preet — કેવી પ્રીત
+- 486. Sandhyaakaalanun Geet — સંધ્યાકાળનું ગીત
+- 487. Prabhu Isu Maate Baalaseva — પ્રભુ ઈસુ માટે બાળસેવા
+- 489. Isu Ghetaanpaalak — ઈસુ ઘેટાંપાળક
+- 490. Isu Jevo Hun Thaun — ઈસુ જેવો હું થઉં
+- 491. Yuvaavasthaamaan Svaarpan — યુવાવસ્થામાં સ્વાર્પણ
+- 492. Prakashit Nagar — પ્રકાશિત નગર
+- 494. Namra Isu — નમ્ર ઈસુ
+- 496. Naanaan Baalo — નાનાં બાળો
+- 499. Paarana Vishe Lutharanun Geet — પારણા વિષે લુથરનું ગીત
+- 500. Angono Kharo Upayog — અંગોનો ખરો ઉપયોગ
+- 501. Praarthana — પ્રાર્થના
+- 502. Raaja Isu Aavya — રાજા ઈસુ આવ્યા
+- 503. Prabhu Sada Maari Paase Chhe — પ્રભુ સદા મારી પાસે છે
+- 504. Ishvar Preeti Chhe — ઈશ્વર પ્રીતિ છે
+- 505. Baadpremi Isu — બાળપ્રેમી ઈસુ
+- 506. Jay Haaleluyaa — જય હાલેલૂયા
+- 508. Naani Vaanaanun Mahatv — નાનાં વાનાંનું મહત્વ
+- 509. Jagne Jeevan Deva Kaaj — જગને જીવન દેવા કાજ
+- 510. Naana Chokara Stuti Gaao — નાનાં છોકરાં સ્તુતિ ગાઓ
+- 511. Jagatna Chokaraane Isu Chaahe Che — જગતનાં છોકરાંને ઈસુ ચાહે છે
+- 512. Isu Maaru Sarvasv — ઈસુ મારું સર્વસ્વ
+- 513. Isu Maaro Mitr — ઈસુ મારો મિત્ર
+- 514. Tek: Dhany Isu Naam (3) Sarvkaad — ટેક: ધન્ય ઈસુ નામ (૩) સર્વકાળ
+- 515. Isuno Jay — ઈસુનો જય
+- 516. Isu Sada Tevo J Rahe Che — ઈસુ સદા તેવો જ રહે છે
+- 517. Nirvikaar Isu — નિર્વિકાર ઈસુ
+- 518. Pyaaru Isu naam — પ્યારું ઈસુ નામ
+- 519. Isunun Madhur Naam — ઈસુનું મધુર નામ
+- 520. Isuna Naamane Jay Bolo — ઈસુના નામને જય બોલો
+- 521. Isunun Naam — ઈસુનું નામ
+- 522. Jayastotra — જયસ્તોત્ર
+- 524. Prabhuta — પ્રભુતા
+- 525. Pitane Mahima — પિતને મહિમા
+- 526. Pitaane Mahima — પિતાને મહિમા
+- 527. Stotra — સ્તોત્ર
+- 528. Jay Jagapita — જય જગપિતા
+- 529. Triek Ishvarani Stuti — ત્રિએક ઈશ્વરની સ્તુતિ
+- 530. Stotra — સ્તોત્ર
+- 531. Vandana — વંદના
+- 532. Parameshvarani Stuti Ho — પરમેશ્વરની સ્તુતિ હો
+- 533. - Haalelooya, — - હાલેલૂયા,
+- 534. Hato Tun ? — હતો તું ?
+- 535. Hun maanun chhun — હું માનું છું
+- 536. Je Isu Kahe Te Kareesh — જે ઈસુ કહે તે કરીશ
+- 537. Dev, Mane Kar Khashe Khristi — દેવ, મને કર ખશે ખ્રિસ્તી
+- 538. Hun Utar Aapeesh — હું ઉતર આપીશ
+- 539. Hun Yahovaamaan Atishay Aanandi — હું યહોવામાં અતિશય આનંદી
+- 540. Daanaarpan Par Aasheervaad — દાનાર્પણ પર આશીર્વાદ
+- 541. Daanaarpanani Praarthaana — દાનાર્પણની પ્રાર્થાના
+- 542. Pavitrashaastra — પવિત્રશાસ્ત્ર
+- 543. Ishvarani Vaaro Bi Chhe — ઈશ્વરની વારો બી છે
+- 544. Taaro Deevo Salagato Raakh — તારો દીવો સળગતો રાખ
+- 545. Bhojan Par Aasheervaad — ભોજન પર આશીર્વાદ
+- 546. Bhijan Samay Maate — ભિજન સમય માટે
+- 547. Aabhaar — આભાર
+- 548. Bhijan Maate Ishvarani Praarthana — ભિજન માટે ઈશ્વરની પ્રાર્થના
+- 549. Bhojan Samaani Praarthana — ભોજન સમાની પ્રાર્થના
+- 550. Bhojan Samay Maate — ભોજન સમય માટે
+- 551. Bhojan Maate Praarthana — ભોજન માટે પ્રાર્થના
+- 552. Annadaataano Aabhaar — અન્નદાતાનો આભાર
+- 554. Vidaay Gaan — વિદાય ગાન
