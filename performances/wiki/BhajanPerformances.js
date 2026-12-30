@@ -1,6 +1,9 @@
-/* Bhajan Sangrah 2026 performances. Paste into MediaWiki:Common.js and MediaWiki:Mobile.js. */
+/* Bhajan Sangrah 2026 performances. Loaded from customizations/BhajanPerformances.js. */
 (function () {
   "use strict";
+
+  if (window.BS2026_CUSTOMIZATION) return;
+  window.BS2026_CUSTOMIZATION = true;
 
   var DATA_URL = window.BS2026_DATA || "https://nileshstailor.github.io/bhajan-review-2026/performances/data.json";
   var DATA_PAGE = "2026 song performances data";
@@ -139,7 +142,7 @@
     draw();
   }
 
-  ready(function () {
+  function boot() {
     var root = mount();
     if (!root) return;
     if (!loggedIn()) {
@@ -167,5 +170,13 @@
       .catch(function () {
         root.textContent = "The 2026 song list could not be loaded.";
       });
-  });
+  }
+
+  ready(boot);
+  // Common.js may still contain the older song-list script. Re-apply if that
+  // older script renders after this one and replaces the song-number links.
+  setTimeout(function () {
+    var root = mount();
+    if (root && loggedIn() && !root.querySelector("a.num")) boot();
+  }, 1200);
 })();
