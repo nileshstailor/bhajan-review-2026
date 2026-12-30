@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Bhajan Sangrah 2026 performances</title>
+<style>
+  :root {
+    --bg: #f7f5f2;
+    --ink: #1d1a17;
+    --muted: #6d665e;
+    --line: #e4ddd4;
+    --card: #fff;
+    --sung: #1f6b3a;
+    --unsung: #8a4b2f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: rgba(247,245,242,0.94);
+    border-bottom: 1px solid var(--line);
+    padding: 1rem 1rem 0.85rem;
+  }
+  h1 { margin: 0; font-size: 1.15rem; font-weight: 650; }
+  .sub { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.9rem; }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.75rem;
+    align-items: center;
+  }
+  button, input, select {
+    font: inherit;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 0.38rem 0.75rem;
+  }
+  button { cursor: pointer; }
+  button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  input { min-width: 12rem; flex: 1; border-radius: 8px; }
+  select { border-radius: 8px; }
+  main { max-width: 760px; margin: 0 auto; padding: 0.6rem 0.75rem 2.5rem; }
+  details {
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+  }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: 3.2rem 1fr auto;
+    gap: 0.6rem;
+    align-items: baseline;
+    padding: 0.72rem 0.35rem;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .num { font-variant-numeric: tabular-nums; font-weight: 700; color: inherit; text-decoration: underline; }
+  .title { font-weight: 560; }
+  .gu { display: block; color: var(--muted); font-weight: 400; font-size: 0.92rem; margin-top: 0.08rem; }
+  .tag { font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
+  .tag.sung { color: var(--sung); }
+  .tag.unsung { color: var(--unsung); }
+  .plays { padding: 0 0.35rem 0.85rem 3.8rem; display: grid; gap: 0.55rem; }
+  .play { font-size: 0.94rem; line-height: 1.35; }
+  .play a { color: var(--ink); }
+  .meta { color: var(--muted); font-size: 0.86rem; }
+  .empty, .gate, .note {
+    color: var(--muted);
+    padding: 1.2rem 0.35rem;
+  }
+  .gate a { color: var(--ink); }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Bhajan Sangrah 2026</h1>
+  <p class="sub" id="summary">Loading…</p>
+  <div class="bar" id="controls">
+    <button type="button" data-filter="all" class="on">All</button>
+    <button type="button" data-filter="sung">Sung</button>
+    <button type="button" data-filter="unsung">Not sung</button>
+    <select id="church" aria-label="Church">
+      <option value="">All churches</option>
+    </select>
+    <input id="q" type="search" placeholder="Song number or title" autocomplete="off"/>
+  </div>
+</header>
+<main>
+  <div id="gate" class="gate hidden"></div>
+  <div id="list"></div>
+  <p class="note">A song is marked sung when a distinctive Bhajan Sangrah line was heard in the service audio. The announced number alone is not enough. Services without timed captions were not transcribed, so “not sung” means not identified. A time marked with ~ is a close lyric match.</p>
+</main>
+<script>
+const LOGIN = "https://www.bhajansangrah.com/index.php?title=Special:UserLogin";
+
+function fmtTime(sec) {
+  sec = Math.max(0, sec | 0);
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = sec % 60;
+  if (h) return h + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  return m + ":" + String(s).padStart(2, "0");
+}
+
+function yt(play) {
+  const base = "https://www.youtube.com/watch?v=" + encodeURIComponent(play.video);
+  if (play.t == null) return base;
+  return base + "&t=" + play.t + "s";
+}
+
+function onWiki() {
+  return location.hostname.endsWith("bhajansangrah.com");
+}
+
+async function wikiLoggedIn() {
+  if (!onWiki()) return true;
+  if (window.mw && mw.config && mw.config.get("wgUserName")) return true;
+  try {
+    const res = await fetch("/api.php?action=query&meta=userinfo&format=json", { credentials: "same-origin" });
+    const data = await res.json();
+    return Boolean(data.query && data.query.userinfo && !data.query.userinfo.anon);
+  } catch (e) {
+    return false;
+  }
+}
+
+function songText(song) {
+  return [song.n, song.title, song.gu, song.first].join(" ").toLowerCase();
+}
+
+async function boot() {
+  const gate = document.getElementById("gate");
+  const list = document.getElementById("list");
+  const allowed = await wikiLoggedIn();
+  if (!allowed) {
+    document.getElementById("controls").classList.add("hidden");
+    gate.classList.remove("hidden");
+    gate.innerHTML = 'Log in to Bhajan Sangrah to see the 2026 song list. <a href="' + LOGIN + '">Log in</a>';
+    document.getElementById("summary").textContent = "Login required";
+    return;
+  }
+
+  const data = await fetch("data.json").then((r) => r.json());
+  const churches = [...new Set(data.catalog.flatMap((s) => s.plays.map((p) => p.church)))].sort();
+  const churchSel = document.getElementById("church");
+  churches.forEach((name) => {
+    const opt = document.createElement("option");
+    opt.value = name;
+    opt.textContent = name;
+    churchSel.appendChild(opt);
+  });
+
+  let filter = "all";
+  const buttons = [...document.querySelectorAll("button[data-filter]")];
+
+  function render() {
+    const q = document.getElementById("q").value.trim().toLowerCase();
+    const church = churchSel.value;
+    const rows = data.catalog.filter((song) => {
+      if (filter === "sung" && !song.sung) return false;
+      if (filter === "unsung" && song.sung) return false;
+      if (q) {
+        if (/^\d+$/.test(q)) {
+          if (String(song.n) !== q && !String(song.n).startsWith(q)) return false;
+        } else if (!songText(song).includes(q)) {
+          return false;
+        }
+      }
+      if (church && !song.plays.some((p) => p.church === church)) return false;
+      return true;
+    });
+    document.getElementById("summary").textContent =
+      data.sung + " sung · " + data.unsung + " not identified · showing " + rows.length;
+    list.innerHTML = "";
+    if (!rows.length) {
+      list.innerHTML = '<p class="empty">No songs match this filter.</p>';
+      return;
+    }
+    const frag = document.createDocumentFragment();
+    rows.forEach((song) => {
+      const el = document.createElement("details");
+      const plays = church ? song.plays.filter((p) => p.church === church) : song.plays;
+      const count = song.sung ? plays.length + (plays.length === 1 ? " time" : " times") : "Not sung";
+      el.innerHTML =
+        "<summary>" +
+          '<a class="num" href="https://www.bhajansangrah.com/index.php?title=' + song.n + '" target="_blank" rel="noopener">' + song.n + "</a>" +
+          '<span class="title">' + escapeHtml(song.title) +
+            '<span class="gu">' + escapeHtml(song.gu || "") + "</span>" +
+          "</span>" +
+          '<span class="tag ' + (song.sung ? "sung" : "unsung") + '">' + count + "</span>" +
+        "</summary>" +
+        '<div class="plays"></div>';
+      const numLink = el.querySelector("a.num");
+      numLink.addEventListener("click", (event) => event.stopPropagation());
+      const box = el.querySelector(".plays");
+      if (!song.sung) {
+        box.innerHTML = '<div class="meta">Not identified in the 2026 service audio.</div>';
+      } else {
+        plays.forEach((play) => {
+          const when = play.date || "Date not in title";
+          const stamp = play.t == null ? "Watch" : ((play.precision === "approx" ? "~" : "") + fmtTime(play.t));
+          const row = document.createElement("div");
+          row.className = "play";
+          row.innerHTML =
+            "<div>" + escapeHtml(play.church) + " · " + escapeHtml(when) + "</div>" +
+            '<div class="meta">' + escapeHtml(play.title) + "</div>" +
+            '<div><a href="' + yt(play) + '" target="_blank" rel="noopener">' + stamp + " · YouTube</a></div>";
+          box.appendChild(row);
+        });
+      }
+      frag.appendChild(el);
+    });
+    list.appendChild(frag);
+  }
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filter = btn.dataset.filter;
+      buttons.forEach((b) => b.classList.toggle("on", b === btn));
+      render();
+    });
+  });
+  document.getElementById("q").addEventListener("input", render);
+  churchSel.addEventListener("change", render);
+  render();
+}
+
+function escapeHtml(value) {
+  return String(value || "").replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[ch]));
+}
+
+boot();
+</script>
+</body>
+</html>
