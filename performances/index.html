@@ -65,7 +65,7 @@
     padding: 0.72rem 0.35rem;
   }
   summary::-webkit-details-marker { display: none; }
-  .num { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .num { font-variant-numeric: tabular-nums; font-weight: 700; color: inherit; text-decoration: underline; }
   .title { font-weight: 560; }
   .gu { display: block; color: var(--muted); font-weight: 400; font-size: 0.92rem; margin-top: 0.08rem; }
   .tag { font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
@@ -195,13 +195,15 @@ async function boot() {
       const count = song.sung ? plays.length + (plays.length === 1 ? " time" : " times") : "Not sung";
       el.innerHTML =
         "<summary>" +
-          '<span class="num">' + song.n + "</span>" +
+          '<a class="num" href="https://www.bhajansangrah.com/index.php?title=' + song.n + '" target="_blank" rel="noopener">' + song.n + "</a>" +
           '<span class="title">' + escapeHtml(song.title) +
             '<span class="gu">' + escapeHtml(song.gu || "") + "</span>" +
           "</span>" +
           '<span class="tag ' + (song.sung ? "sung" : "unsung") + '">' + count + "</span>" +
         "</summary>" +
         '<div class="plays"></div>';
+      const numLink = el.querySelector("a.num");
+      numLink.addEventListener("click", (event) => event.stopPropagation());
       const box = el.querySelector(".plays");
       if (!song.sung) {
         box.innerHTML = '<div class="meta">Not identified in the 2026 service audio.</div>';

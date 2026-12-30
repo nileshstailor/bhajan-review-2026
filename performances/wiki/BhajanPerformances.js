@@ -62,6 +62,7 @@
           ".bs26 .gu,.bs26 .meta{color:#6d665e;font-weight:400}" +
           ".bs26 .plays{padding:0 4px 12px 3.2rem}" +
           ".bs26 a{color:#1d1a17}" +
+          ".bs26 a.num{font-weight:700;text-decoration:underline}" +
         "</style>" +
         '<p class="meta" id="bs26-sum"></p>' +
         '<div class="bar">' +
@@ -109,10 +110,13 @@
               '<div><a href="' + yt(play) + '" target="_blank" rel="noopener">' + stamp + " · YouTube</a></div></div>";
           }).join("");
         }
-        return "<details><summary><strong>" + song.n + "</strong><span>" + esc(song.title) +
+        return "<details><summary><a class=\"num\" href=\"/index.php?title=" + song.n + "\">" + song.n + "</a><span>" + esc(song.title) +
           '<div class="gu">' + esc(song.gu) + "</div></span><span>" +
           (song.sung ? plays.length : "Not sung") + "</span></summary><div class=\"plays\">" + body + "</div></details>";
       }).join("") || '<p class="meta">No songs match this filter.</p>';
+      list.querySelectorAll("a.num").forEach(function (link) {
+        link.addEventListener("click", function (event) { event.stopPropagation(); });
+      });
     }
 
     root.querySelectorAll("button[data-filter]").forEach(function (btn) {
