@@ -100,7 +100,7 @@
 <main>
   <div id="gate" class="gate hidden"></div>
   <div id="list"></div>
-  <p class="note">A song is marked sung when its number or opening line appears in a 2026 service caption. Captions miss some singing, so “not sung” means not identified. A time marked with ~ is estimated.</p>
+  <p class="note">A song is marked sung when a distinctive Bhajan Sangrah line was heard in the service audio. The announced number alone is not enough. Services without timed captions were not transcribed, so “not sung” means not identified. A time marked with ~ is a close lyric match.</p>
 </main>
 <script>
 const LOGIN = "https://www.bhajansangrah.com/index.php?title=Special:UserLogin";
@@ -204,7 +204,7 @@ async function boot() {
         '<div class="plays"></div>';
       const box = el.querySelector(".plays");
       if (!song.sung) {
-        box.innerHTML = '<div class="meta">Not identified in the 2026 service captions.</div>';
+        box.innerHTML = '<div class="meta">Not identified in the 2026 service audio.</div>';
       } else {
         plays.forEach((play) => {
           const when = play.date || "Date not in title";
