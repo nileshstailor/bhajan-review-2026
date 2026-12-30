@@ -21,6 +21,6 @@ You need an administrator account, because the list has to load from site JavaSc
 ```
 
 6. Open the page while logged out. It should ask you to log in.
-7. Log in, reload, and check that song 12 on 27 December 2026 at CNI Rajkot opens YouTube at 2:37.
+7. Log in, reload, and check that song 11 is not marked sung, and that a song 120 YouTube link opens at the listed time.
 
 The same list can be opened from `performances/index.html` without the wiki login check.

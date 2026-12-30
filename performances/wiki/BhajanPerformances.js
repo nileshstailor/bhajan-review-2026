@@ -74,7 +74,7 @@
           '<input id="bs26-q" type="search" placeholder="Song number or title"/>' +
         "</div>" +
         '<div id="bs26-list"></div>' +
-        '<p class="meta">Sung means the number or opening line appeared in a 2026 caption. A time marked ~ is estimated.</p>' +
+        '<p class="meta">Sung means a distinctive Bhajan Sangrah line was heard in the service audio. The announced number alone is not enough. A time marked ~ is a close lyric match.</p>' +
       "</div>";
 
     function draw() {
@@ -100,7 +100,7 @@
         var plays = church ? song.plays.filter(function (p) { return p.church === church; }) : song.plays;
         var body;
         if (!song.sung) {
-          body = '<div class="meta">Not identified in the 2026 service captions.</div>';
+          body = '<div class="meta">Not identified in the 2026 service audio.</div>';
         } else {
           body = plays.map(function (play) {
             var stamp = play.t == null ? "Watch" : ((play.precision === "approx" ? "~" : "") + fmtTime(play.t));
